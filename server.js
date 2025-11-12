@@ -1,8 +1,11 @@
 //Imports
 var express = require('express');
+var bodyParser = require('body-parser')
 
 // Instantiate Server
 var server = express();
+//Configure body-parser
+server.use(bodyParser.urlencoded({ extended: true }));
 
 
 //Configure routes
