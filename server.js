@@ -1,9 +1,10 @@
 //Imports
-var express = require('express');
-var bodyParser = require('body-parser')
+const express = require('express');
+const bodyParser = require('body-parser')
+const apiRouter = require('./apiRouter');
 
 // Instantiate Server
-var server = express();
+const server = express();
 //Configure body-parser
 server.use(bodyParser.urlencoded({ extended: true }));
 
@@ -14,6 +15,8 @@ server.get('/',(req, res) =>{
     res.status(200).send('<h1>Bienvenue sur mon serveur</h1>');
 
 });
+
+server.use('/api', apiRouter);
 
 //Launch server
 server.listen(8080, function() {

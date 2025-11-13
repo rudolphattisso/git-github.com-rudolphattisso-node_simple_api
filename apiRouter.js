@@ -1,12 +1,14 @@
 // import 
 const express = require('express');
 const routes = require('./routes/usersController');
+const usersController = require('./routes/usersController');
 
 //router
-exports.router = function() {const apiRouter = express.Router();
+exports.router = function() {
+    const apiRouter = express.Router();
 
     //routes
-apiRouter.post('/login', routes.login);
-apiRouter.post('/register', routes.register);
+apiRouter.route('users/login').post(usersController.login);
+apiRouter.route('users/register').post(usersController.register);
 
 return apiRouter;}();
